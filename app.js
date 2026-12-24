@@ -25,6 +25,10 @@ const VALID_VIEWS = new Set(['grid', 'list']);
 const SAVED_STORAGE_KEY = 'gta6db.saved.v1';
 const VIEW_STORAGE_KEY = 'gta6db.view.v1';
 const COMMUNITY_STORAGE_KEY = 'gta6db.community.v1';
+const MY_TOKENS_STORAGE_KEY = 'gta6db.my_tokens.v1';
+const ADMIN_KEY_SESSION_KEY = 'gta6db.admin_key';
+const SUPABASE_URL = 'https://bkdwknfmbnsmznvkkgqv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_JUB6Pw73tkFHfz4r4AUv1w_Y7zDrNWs';
 const enabledImgSources = new Set(ALL_IMG_SOURCES);
 const savedKeys = new Set();
 let viewMode = 'grid';
@@ -39,6 +43,106 @@ function getItemKey(it) {
     return `${it.type}|${it.img || it.displayTitle || it.name || ''}`;
   }
   return `${it.type}|${it.code || it.displayTitle || ''}`;
+}
+
+function supabaseHeaders(extra = {}) {
+  return {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    ...extra,
+  };
+}
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function loadMyTokens() {
+  try {
+    const raw = localStorage.getItem(MY_TOKENS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveMyToken(remoteId, token) {
+  if (!remoteId || !token) return;
+  try {
+    const tokens = loadMyTokens();
+    tokens[remoteId] = token;
+    localStorage.setItem(MY_TOKENS_STORAGE_KEY, JSON.stringify(tokens));
+  } catch (_) {}
+}
+
+function removeMyToken(remoteId) {
+  if (!remoteId) return;
+  try {
+    const tokens = loadMyTokens();
+    if (remoteId in tokens) {
+      delete tokens[remoteId];
+      localStorage.setItem(MY_TOKENS_STORAGE_KEY, JSON.stringify(tokens));
+    }
+  } catch (_) {}
+}
+
+function getAdminKey() {
+  try {
+    return (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+function updateAdminToggleUI() {
+  const btn = $('adminToggleBtn');
+  if (!btn) return;
+  const active = Boolean(getAdminKey());
+  btn.textContent = active ? 'Admin: ON' : 'Admin';
+  btn.style.opacity = active ? '1' : '0.45';
+  btn.style.color = active ? '#ff6b6b' : '';
+  btn.title = active ? 'Admin mode active — click to lock' : 'Admin moderation (session only)';
+}
+
+function mapSupabaseSubmissionRow(row) {
+  return {
+    id: row.id,
+    remoteId: row.id,
+    type: row.type,
+    code: row.code,
+    name: row.name,
+    category: row.category || '',
+    gender: row.gender || '',
+    context: row.context || '',
+    img: row.img || '',
+    img_status: row.img ? 'ingame' : '',
+    status: 'named',
+    source: 'Community Upload',
+    isCommunity: true,
+    count: 1,
+    createdAt: row.created_at || new Date().toISOString(),
+  };
+}
+
+async function fetchRemoteCommunityItems() {
+  try {
+    const url = `${SUPABASE_URL}/rest/v1/submissions?select=id,type,code,name,category,gender,context,img,created_at&order=created_at.desc`;
+    const res = await fetch(url, { headers: supabaseHeaders() });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return null;
+    return rows
+      .filter((row) => row && row.id && row.type && row.code && row.name)
+      .map(mapSupabaseSubmissionRow);
+  } catch (_) {
+    return null;
+  }
 }
 
 function loadCommunityItems() {
@@ -130,13 +234,54 @@ function exportCommunityJson() {
   showToast(`Exported ${COMMUNITY_ITEMS.length} community upload${COMMUNITY_ITEMS.length === 1 ? '' : 's'}`);
 }
 
-function deleteCommunityItem(id) {
-  const idx = COMMUNITY_ITEMS.findIndex((x) => x.id === id);
-  if (idx < 0) return;
-  const removed = COMMUNITY_ITEMS[idx];
+async function deleteCommunityItem(it) {
+  if (!it) return;
+  const targetId = it.remoteId || it.id;
+
+  if (it.remoteId) {
+    const tokens = loadMyTokens();
+    const myToken = tokens[it.remoteId];
+    const adminKey = getAdminKey();
+
+    if (!myToken && !adminKey) {
+      showToast('Only the uploader or an admin can delete this submission');
+      return;
+    }
+
+    const rpcName = myToken ? 'delete_own_submission' : 'admin_delete_submission';
+    const body = myToken
+      ? { p_id: it.remoteId, p_token: myToken }
+      : { p_id: it.remoteId, p_admin_key: adminKey };
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
+        method: 'POST',
+        headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        showToast('Delete failed — server rejected request');
+        return;
+      }
+      const result = await res.json().catch(() => null);
+      if (result === false) {
+        showToast(myToken ? 'Delete failed — invalid uploader token' : 'Delete failed — invalid admin key');
+        return;
+      }
+      if (myToken) removeMyToken(it.remoteId);
+    } catch (_) {
+      showToast('Delete failed — network error');
+      return;
+    }
+  }
+
+  const idx = COMMUNITY_ITEMS.findIndex((x) => (x.remoteId || x.id) === targetId);
+  const removed = idx >= 0 ? COMMUNITY_ITEMS[idx] : it;
   const removedKey = getItemKey(removed);
-  COMMUNITY_ITEMS.splice(idx, 1);
-  persistCommunityItems();
+  if (idx >= 0) {
+    COMMUNITY_ITEMS.splice(idx, 1);
+    if (!it.remoteId) persistCommunityItems();
+  }
   if (removedKey && savedKeys.has(removedKey)) {
     savedKeys.delete(removedKey);
     persistSavedKeys();
@@ -1902,7 +2047,13 @@ function openModal(it, idx = -1) {
   const dlink = it.discord_url
     ? `<a class="btn-secondary" href="${escapeHtml(it.discord_url)}" target="_blank" rel="noopener"><span>Open in Discord</span>${EXTERNAL_ARROW_SVG}</a>`
     : '';
-  const deleteBtn = it.isCommunity
+  const myTokens = it.isCommunity ? loadMyTokens() : {};
+  const canDeleteCommunity = it.isCommunity && (
+    !it.remoteId ||
+    Boolean(myTokens[it.remoteId]) ||
+    Boolean(getAdminKey())
+  );
+  const deleteBtn = canDeleteCommunity
     ? `<button type="button" class="btn-secondary btn-danger-subtle" id="mDeleteCommunity">Delete submission</button>`
     : '';
   const actionsHtml = (xenoBtn || threadBtn || dlink || deleteBtn)
@@ -1918,8 +2069,11 @@ function openModal(it, idx = -1) {
   const mDeleteCommunity = $('mDeleteCommunity');
   if (mDeleteCommunity && it.isCommunity) {
     mDeleteCommunity.onclick = () => {
-      if (!window.confirm(`Delete your community submission "${it.displayTitle}"?`)) return;
-      deleteCommunityItem(it.id);
+      if (!window.confirm(`Delete community submission "${it.displayTitle}"?`)) return;
+      mDeleteCommunity.disabled = true;
+      deleteCommunityItem(it).finally(() => {
+        if (mDeleteCommunity.isConnected) mDeleteCommunity.disabled = false;
+      });
     };
   }
   const mOpenXeno = $('mOpenXeno');
@@ -2349,10 +2503,20 @@ async function init() {
   updateViewToggleUI();
   updateSavedCount();
   updateCommunityExportUI();
+  updateAdminToggleUI();
   try {
-    const res = await fetch('data/catalog.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const [catalogRes, remoteCommunity] = await Promise.all([
+      fetch('data/catalog.json'),
+      fetchRemoteCommunityItems(),
+    ]);
+    if (!catalogRes.ok) throw new Error(`HTTP ${catalogRes.status}`);
+    const data = await catalogRes.json();
+    if (Array.isArray(remoteCommunity)) {
+      const localOnly = COMMUNITY_ITEMS.filter((it) => !it.remoteId);
+      const remoteCodes = new Set(remoteCommunity.map((r) => `${r.type}|${r.code}`));
+      const uniqueLocal = localOnly.filter((it) => !remoteCodes.has(`${it.type}|${it.code}`));
+      COMMUNITY_ITEMS = [...remoteCommunity, ...uniqueLocal];
+    }
     THREAD_TOTALS = new Map();
     THREAD_LABELS = new Map();
     BASE_ITEMS = (data.items || []).map((it) => {
@@ -3009,7 +3173,7 @@ $('subImgUrl')?.addEventListener('input', (e) => {
 
 $('subClearImg')?.addEventListener('click', clearSubmitImage);
 
-$('submitForm')?.addEventListener('submit', (e) => {
+$('submitForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   setSubmitError('');
 
@@ -3047,27 +3211,83 @@ $('submitForm')?.addEventListener('submit', (e) => {
   if (character && character !== 'all') {
     category = category ? `${character} · ${category}` : character;
   }
+  const gender = character === 'Lucia' ? 'female' : (character === 'Jason' ? 'male' : null);
 
-  const newItem = {
-    id: `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    type,
-    code,
-    name: title,
-    category,
-    context: notes,
-    img: finalImg,
-    img_status: finalImg ? 'ingame' : '',
-    status: 'named',
-    source: 'Community Upload',
-    isCommunity: true,
-    count: 1,
-    createdAt: new Date().toISOString(),
-  };
+  const saveBtn = $('subSaveBtn');
+  const origSaveLabel = saveBtn ? saveBtn.textContent : 'Save to Catalog';
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Submitting…';
+  }
+
+  let newItem = null;
+  let savedRemotely = false;
+  try {
+    const deleteToken = (crypto && typeof crypto.randomUUID === 'function')
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+    const deleteTokenHash = await sha256Hex(deleteToken);
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
+      method: 'POST',
+      headers: supabaseHeaders({
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      }),
+      body: JSON.stringify({
+        type,
+        code,
+        name: title,
+        category: category || null,
+        gender,
+        context: notes || null,
+        img: finalImg || null,
+        delete_token_hash: deleteTokenHash,
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const returned = await res.json();
+    const row = Array.isArray(returned) ? returned[0] : returned;
+    if (row && row.id) {
+      saveMyToken(row.id, deleteToken);
+      newItem = mapSupabaseSubmissionRow(row);
+      savedRemotely = true;
+    } else {
+      throw new Error('Missing row id from server');
+    }
+  } catch (_) {
+    newItem = {
+      id: `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      type,
+      code,
+      name: title,
+      category,
+      gender: gender || '',
+      context: notes,
+      img: finalImg,
+      img_status: finalImg ? 'ingame' : '',
+      status: 'named',
+      source: 'Community Upload',
+      isCommunity: true,
+      count: 1,
+      createdAt: new Date().toISOString(),
+    };
+  } finally {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = origSaveLabel;
+    }
+  }
 
   COMMUNITY_ITEMS.unshift(newItem);
-  if (!persistCommunityItems()) {
-    COMMUNITY_ITEMS.shift();
-    return;
+  if (!savedRemotely) {
+    if (!persistCommunityItems()) {
+      COMMUNITY_ITEMS.shift();
+      return;
+    }
   }
 
   rebuildAllItems();
@@ -3077,7 +3297,34 @@ $('submitForm')?.addEventListener('submit', (e) => {
 
   resetSubmitForm();
   $('submitModal')?.close();
-  showToast(finalImg ? 'Added to catalog!' : 'Added! Toggle "No Image" to view entries without images.');
+  if (savedRemotely) {
+    showToast(finalImg ? 'Submitted to community database!' : 'Submitted! Toggle "No Image" to view entries without images.');
+  } else {
+    showToast('Saved locally (community server unavailable)');
+  }
+});
+
+$('adminToggleBtn')?.addEventListener('click', () => {
+  const current = getAdminKey();
+  if (current) {
+    if (!window.confirm('Lock admin mode for this session?')) return;
+    try { sessionStorage.removeItem(ADMIN_KEY_SESSION_KEY); } catch (_) {}
+    updateAdminToggleUI();
+    if ($('detailModal')?.open && currentModalIdx >= 0 && FILTERED[currentModalIdx]) {
+      openModal(FILTERED[currentModalIdx], currentModalIdx);
+    }
+    showToast('Admin mode locked');
+    return;
+  }
+  const entered = window.prompt('Enter admin key to enable moderation:');
+  const trimmed = (entered || '').trim();
+  if (!trimmed) return;
+  try { sessionStorage.setItem(ADMIN_KEY_SESSION_KEY, trimmed); } catch (_) {}
+  updateAdminToggleUI();
+  if ($('detailModal')?.open && currentModalIdx >= 0 && FILTERED[currentModalIdx]) {
+    openModal(FILTERED[currentModalIdx], currentModalIdx);
+  }
+  showToast('Admin mode enabled for this session');
 });
 
 init();
