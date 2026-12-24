@@ -1,0 +1,7 @@
+# Dev / raw source files not needed in deployed static site
+data/sf_icons.ndjson
+data/sf_symbols_subset.json
+refs/
+*.log
+.DS_Store
+Thumbs.db

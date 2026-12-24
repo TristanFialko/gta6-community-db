@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>GTA VI Community DB — Hashes, Outfits, Bodies &amp; NPCs</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23000000'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <!-- Tier 1: Global Nav (Apple Developer 44px bar) -->
+  <header class="globalnav">
+    <div class="globalnav-inner">
+      <button type="button" class="brand" id="brandHomeBtn" title="Back to all codes" aria-label="GTA VI DB Home — reset to all codes">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" />
+            <circle cx="12" cy="12" r="4" fill="#000000" />
+          </svg>
+        </span>
+        <strong>GTA VI DB</strong>
+      </button>
+
+      <nav class="tabs" role="tablist" aria-label="Catalog sections">
+        <button class="tab active" role="tab" aria-selected="true" data-type="all">All <span class="count" id="c-all">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="hash">Hashes <span class="count" id="c-hash">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="outfit">Outfits <span class="count" id="c-outfit">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="body">Bodies <span class="count" id="c-body">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="kerosene">NPCs <span class="count" id="c-kerosene">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="preview">Previews <span class="count" id="c-preview">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-type="guides">Guides <span class="count" id="c-guides">0</span></button>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="nav-submit-btn" id="openSubmitBtn" title="Submit a code, outfit, body, or NPC" aria-label="Submit item">
+          <svg class="nav-plus-icon" width="11" height="11" viewBox="255 -1547 1650 1650" fill="currentColor" stroke="none" aria-hidden="true"><path d="M344 -633H991V14C991 62 1031 103 1080 103C1129 103 1170 62 1170 14V-633H1816C1864 -633 1905 -673 1905 -722C1905 -771 1864 -812 1816 -812H1170V-1458C1170 -1506 1129 -1547 1080 -1547C1031 -1547 991 -1506 991 -1458V-812H344C296 -812 255 -771 255 -722C255 -673 296 -633 344 -633Z"/></svg>
+          <span class="submit-label">Submit</span>
+        </button>
+        <button class="tab tab-saved" role="tab" aria-selected="false" data-type="saved" title="Saved items">
+          <svg class="tab-star-icon" width="12" height="12" viewBox="204 -1854 2221 2122" fill="currentColor" stroke="none" aria-hidden="true"><path d="M630 250C671 282 723 271 785 226L1314 -163L1844 226C1906 271 1957 282 1999 250C2040 219 2049 168 2024 95L1815 -527L2349 -911C2411 -955 2436 -1001 2420 -1051C2404 -1099 2357 -1122 2280 -1122H1625L1426 -1743C1402 -1817 1366 -1854 1314 -1854C1263 -1854 1227 -1817 1203 -1743L1004 -1122H349C272 -1122 225 -1099 209 -1051C192 -1001 218 -955 280 -911L814 -527L605 95C580 168 589 219 630 250Z"/></svg>
+          <span class="saved-label">Saved</span>
+          <span class="count" id="c-saved">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tier 2: Sticky Local Nav (Apple Design 52px sub-header) -->
+  <div class="localnav">
+    <div class="localnav-inner">
+      <div class="localnav-left">
+        <span class="localnav-title" id="localNavTitle">Community DB</span>
+        <span class="brand-sub" id="totalBadge">Loading…</span>
+      </div>
+
+      <div class="search-wrap" id="searchWrap">
+        <svg class="search-icon" width="13" height="13" viewBox="230 -1708 1954 1973" fill="currentColor" stroke="none" aria-hidden="true"><path d="M230 -910C230 -470 588 -112 1028 -112C1202 -112 1361 -168 1492 -262L1984 231C2007 254 2037 265 2069 265C2137 265 2184 214 2184 147C2184 115 2172 86 2151 65L1662 -427C1765 -561 1826 -728 1826 -910C1826 -1350 1468 -1708 1028 -1708C588 -1708 230 -1350 230 -910ZM401 -910C401 -1256 682 -1537 1028 -1537C1374 -1537 1655 -1256 1655 -910C1655 -564 1374 -283 1028 -283C682 -283 401 -564 401 -910Z"/></svg>
+        <input id="searchInput" type="search" placeholder="Search codes, hashes, operators…" autocomplete="off" spellcheck="false" aria-label="Search catalog" />
+        <div class="search-right">
+          <span class="search-count" id="searchCount" hidden aria-live="polite"></span>
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" title="Clear search (Esc)" hidden>
+            <svg width="10" height="10" viewBox="255 -1514 1586 1586" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1815 -80 1175 -721 1815 -1361C1849 -1395 1850 -1453 1815 -1487C1780 -1522 1723 -1523 1688 -1487L1048 -847L408 -1487C374 -1522 315 -1523 281 -1487C247 -1452 247 -1395 281 -1361L921 -721L281 -80C247 -46 246 12 281 46C316 80 374 80 408 46L1048 -594L1688 46C1722 80 1781 81 1815 46C1849 11 1849 -46 1815 -80Z"/></svg>
+          </button>
+          <kbd id="searchKbd">Ctrl K</kbd>
+        </div>
+        <div class="search-hints" id="searchHints" role="region" aria-label="Search operators" hidden>
+          <div class="search-hints-title">Quick filters</div>
+          <div class="search-hints-grid">
+            <button type="button" class="search-hint-chip" data-op="type:outfit"><code>type:outfit</code></button>
+            <button type="button" class="search-hint-chip" data-op="type:body"><code>type:body</code></button>
+            <button type="button" class="search-hint-chip" data-op="type:hash"><code>type:hash</code></button>
+            <button type="button" class="search-hint-chip" data-op="type:npc"><code>type:npc</code></button>
+            <button type="button" class="search-hint-chip" data-op="has:img"><code>has:img</code></button>
+            <button type="button" class="search-hint-chip" data-op="has:3d"><code>has:3d</code></button>
+            <button type="button" class="search-hint-chip" data-op="has:ingame"><code>has:ingame</code></button>
+            <button type="button" class="search-hint-chip" data-op="saved:1"><code>saved:1</code></button>
+          </div>
+          <div class="search-hints-foot">Hex hashes work with or without <code>0x</code> · press <kbd>/</kbd> or <kbd id="searchKbdHint">Ctrl K</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered Pure-Black Hero & Bare Icon Chapternav -->
+  <section class="hero-band">
+    <div class="hero-inner">
+      <p class="hero-eyebrow" id="heroEyebrow">Community Archive</p>
+      <h1 class="hero-title" id="heroTitle">All Codes.</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Verified 3D renders, outfits, body presets, and NPCs — ready to copy.</p>
+      <div class="topbar-stats" id="topStats"></div>
+    </div>
+
+    <div class="chapternav-wrap">
+      <div class="catbar" id="catbar" role="region" aria-label="Categories">
+        <button class="cat-chip active" data-cat="all">All Categories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternating #141414 Catalog Band -->
+  <div class="catalog-shell">
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="controls">
+          <div class="seg-group" role="group" aria-label="Image sources">
+            <button class="toggle-pill active" aria-pressed="true" id="tgl3d" data-src="xeno_3d">3D Render</button>
+            <button class="toggle-pill active" aria-pressed="true" id="tglIngame" data-src="ingame">In-Game</button>
+            <button class="toggle-pill active" aria-pressed="true" id="tglUnv" data-src="unverified_ref">Ref</button>
+            <button class="toggle-pill" aria-pressed="false" id="tglNoImg" data-src="no_image">No Image</button>
+          </div>
+          <div class="ctl-group">
+            <select id="genderSelect" aria-label="Character">
+              <option value="all">All characters</option>
+              <option value="female">Lucia</option>
+              <option value="male">Jason</option>
+            </select>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filters">
+            <label class="pill-check"><input type="checkbox" id="fltNamed" /><span>Named</span></label>
+            <label class="pill-check"><input type="checkbox" id="fltImg" /><span>Images</span></label>
+            <button class="toggle-pill pill-standalone active" aria-pressed="true" id="tglGroup" data-action="group" title="Group items that share the same Discord thread into collection stacks">Threads</button>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <div class="seg-group view-toggle" role="group" aria-label="View mode">
+            <button class="toggle-pill view-btn active" type="button" id="viewGridBtn" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view (G)">
+              <svg width="13" height="13" viewBox="255 -1642 1841 1841" fill="currentColor" stroke="none" aria-hidden="true"><path d="M446 -804H902C1029 -804 1093 -867 1093 -999V-1447C1093 -1578 1029 -1642 902 -1642H446C319 -1642 255 -1578 255 -1447V-999C255 -867 319 -804 446 -804ZM1450 -804H1905C2032 -804 2096 -867 2096 -999V-1447C2096 -1578 2032 -1642 1905 -1642H1450C1322 -1642 1258 -1578 1258 -1447V-999C1258 -867 1322 -804 1450 -804ZM448 -945C413 -945 396 -963 396 -1000V-1447C396 -1483 413 -1501 448 -1501H899C934 -1501 952 -1483 952 -1447V-1000C952 -963 934 -945 899 -945ZM1452 -945C1416 -945 1399 -963 1399 -1000V-1447C1399 -1483 1416 -1501 1452 -1501H1903C1938 -1501 1955 -1483 1955 -1447V-1000C1955 -963 1938 -945 1903 -945ZM446 199H902C1029 199 1093 136 1093 4V-443C1093 -575 1029 -638 902 -638H446C319 -638 255 -575 255 -443V4C255 136 319 199 446 199ZM1450 199H1905C2032 199 2096 136 2096 4V-443C2096 -575 2032 -638 1905 -638H1450C1322 -638 1258 -575 1258 -443V4C1258 136 1322 199 1450 199ZM448 58C413 58 396 40 396 5V-443C396 -479 413 -497 448 -497H899C934 -497 952 -479 952 -443V5C952 40 934 58 899 58ZM1452 58C1416 58 1399 40 1399 5V-443C1399 -479 1416 -497 1452 -497H1903C1938 -497 1955 -479 1955 -443V5C1955 40 1938 58 1903 58Z"/></svg>
+              <span>Grid</span>
+            </button>
+            <button class="toggle-pill view-btn" type="button" id="viewListBtn" data-view="list" aria-pressed="false" aria-label="Compact list view" title="Compact list view (G)">
+              <svg width="13" height="13" viewBox="255 -1452 2015 1461" fill="currentColor" stroke="none" aria-hidden="true"><path d="M381 -1200C451 -1200 507 -1256 507 -1326C507 -1395 451 -1452 381 -1452C311 -1452 255 -1395 255 -1326C255 -1256 311 -1200 381 -1200ZM823 -1245H2188C2233 -1245 2270 -1280 2270 -1326C2270 -1371 2233 -1406 2188 -1406H823C777 -1406 742 -1371 742 -1326C742 -1280 777 -1245 823 -1245ZM381 -595C451 -595 507 -651 507 -721C507 -791 451 -847 381 -847C311 -847 255 -791 255 -721C255 -651 311 -595 381 -595ZM823 -641H2188C2233 -641 2270 -676 2270 -721C2270 -766 2233 -802 2188 -802H823C777 -802 742 -766 742 -721C742 -676 777 -641 823 -641ZM381 9C451 9 507 -47 507 -117C507 -186 451 -242 381 -242C311 -242 255 -186 255 -117C255 -47 311 9 381 9ZM823 -36H2188C2233 -36 2270 -71 2270 -117C2270 -162 2233 -197 2188 -197H823C777 -197 742 -162 742 -117C742 -71 777 -36 823 -36Z"/></svg>
+              <span>List</span>
+            </button>
+          </div>
+          <div class="ctl-group ctl-sort">
+            <select id="sortSelect" aria-label="Sort">
+              <option value="best">Best first</option>
+              <option value="threads" id="sortThreadsOpt">Largest threads</option>
+              <option value="count">Most mentioned</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="code">Code</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <div id="threadBar" class="thread-bar" hidden>
+        <button id="threadBackBtn" class="thread-back-btn">
+          <svg width="14" height="14" viewBox="128 -1590 978 1736" fill="currentColor" stroke="none" aria-hidden="true"><path d="M128 -722C128 -697 137 -675 156 -656L949 119C966 137 988 146 1014 146C1066 146 1106 107 1106 55C1106 29 1095 7 1079 -10L351 -722L1079 -1434C1095 -1451 1106 -1474 1106 -1499C1106 -1551 1066 -1590 1014 -1590C988 -1590 966 -1581 949 -1564L156 -788C137 -770 128 -747 128 -722Z"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="thread-bar-info">
+          <span class="thread-bar-crumb" id="threadCrumb"></span>
+          <span class="thread-bar-count" id="threadCount"></span>
+        </div>
+        <div class="thread-bar-actions">
+          <button id="threadShareBtn" class="btn-secondary share-btn" type="button" title="Copy shareable link to this thread">Copy link</button>
+          <a id="threadDiscordLink" class="btn-secondary thread-discord-link" href="#" target="_blank" rel="noopener" hidden>
+            <span>Open thread</span>
+            <svg width="13" height="13" viewBox="255 -1458 1478 1475" fill="currentColor" stroke="none" aria-hidden="true"><path d="M283 -11C320 25 371 27 409 -11L1424 -1025L1570 -1182L1551 -721V-352C1551 -304 1593 -261 1642 -261C1690 -261 1733 -301 1733 -356L1732 -1361C1732 -1419 1694 -1458 1635 -1458H629C573 -1458 535 -1416 535 -1368C535 -1320 578 -1279 625 -1279H973L1450 -1294L1297 -1152L283 -137C245 -99 246 -48 283 -11Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <div class="result-left">
+          <span id="resultInfo">Showing 0 items</span>
+          <button id="copyAllSavedBtn" class="share-pill-btn" type="button" hidden title="Copy all saved codes in view">Copy all codes</button>
+          <button id="copySavedMdBtn" class="share-pill-btn" type="button" hidden title="Copy saved loadout as Discord Markdown">Copy Discord MD</button>
+          <button id="exportSavedJsonBtn" class="share-pill-btn" type="button" hidden title="Export saved loadout as JSON file">Export JSON</button>
+          <button id="clearSavedBtn" class="share-pill-btn danger-pill-btn" type="button" hidden title="Clear all saved bookmarks">Clear saved</button>
+          <button id="shareViewBtn" class="share-pill-btn" type="button" hidden title="Copy shareable link to this view">Copy link</button>
+          <button id="resetFiltersBtn" class="reset-btn" hidden>Reset filters</button>
+        </div>
+        <span class="legend">
+          <span class="badge xeno_3d">3D Render</span>
+          <span class="badge ingame">In-Game</span>
+          <span class="badge unverified_ref">Ref</span>
+        </span>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="guidesView" class="guides-grid" hidden></div>
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="btn-load-more" hidden>Show more</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="detailModal" class="modal">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <span class="modal-pos" id="mPos"></span>
+      </div>
+      <div class="modal-actions">
+        <button id="mSave" class="icon-btn modal-save-btn" aria-label="Save item" aria-pressed="false" title="Save (S)">
+          <svg class="star-icon" width="15" height="15" viewBox="204 -1854 2221 2122" fill="currentColor" stroke="none" aria-hidden="true"><path d="M630 250C671 282 723 271 785 226L1314 -163L1844 226C1906 271 1957 282 1999 250C2040 219 2049 168 2024 95L1815 -527L2349 -911C2411 -955 2436 -1001 2420 -1051C2404 -1099 2357 -1123 2280 -1122L1625 -1118L1426 -1743C1402 -1817 1366 -1854 1314 -1854C1263 -1854 1227 -1817 1203 -1743L1004 -1118L349 -1122C272 -1123 225 -1099 209 -1051C192 -1001 218 -955 280 -911L814 -527L605 95C580 168 589 219 630 250ZM774 52C772 50 773 49 774 43L973 -529C987 -568 979 -599 944 -623L446 -967C441 -970 440 -972 441 -975C442 -978 444 -978 450 -978L1055 -967C1096 -966 1122 -983 1135 -1024L1309 -1603C1310 -1609 1312 -1611 1314 -1611C1317 -1611 1319 -1609 1320 -1603L1494 -1024C1507 -983 1533 -966 1574 -967L2179 -978C2185 -978 2187 -978 2188 -975C2189 -972 2187 -970 2183 -967L1685 -623C1650 -599 1642 -568 1656 -529L1855 43C1856 49 1857 50 1855 52C1853 55 1850 53 1846 50L1365 -317C1333 -342 1296 -342 1264 -317L783 50C779 53 776 55 774 52Z"/></svg>
+        </button>
+        <button id="mPrev" class="icon-btn" aria-label="Previous item" title="Previous (ArrowLeft)">
+          <svg width="15" height="15" viewBox="128 -1590 978 1736" fill="currentColor" stroke="none" aria-hidden="true"><path d="M128 -722C128 -697 137 -675 156 -656L949 119C966 137 988 146 1014 146C1066 146 1106 107 1106 55C1106 29 1095 7 1079 -10L351 -722L1079 -1434C1095 -1451 1106 -1474 1106 -1499C1106 -1551 1066 -1590 1014 -1590C988 -1590 966 -1581 949 -1564L156 -788C137 -770 128 -747 128 -722Z"/></svg>
+        </button>
+        <button id="mNext" class="icon-btn" aria-label="Next item" title="Next (ArrowRight)">
+          <svg width="15" height="15" viewBox="383 -1590 978 1736" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1361 -722C1361 -747 1351 -770 1332 -788L540 -1564C522 -1581 500 -1590 474 -1590C423 -1590 383 -1551 383 -1499C383 -1474 393 -1451 409 -1434L1137 -722L409 -10C393 7 383 29 383 55C383 107 423 146 474 146C500 146 522 137 540 119L1332 -656C1351 -675 1361 -697 1361 -722Z"/></svg>
+        </button>
+        <button id="mClose" class="icon-btn" aria-label="Close" title="Close (Esc)">
+          <svg width="14" height="14" viewBox="255 -1514 1586 1586" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1815 -80 1175 -721 1815 -1361C1849 -1395 1850 -1453 1815 -1487C1780 -1522 1723 -1523 1688 -1487L1048 -847L408 -1487C374 -1522 315 -1523 281 -1487C247 -1452 247 -1395 281 -1361L921 -721L281 -80C247 -46 246 12 281 46C316 80 374 80 408 46L1048 -594L1688 46C1722 80 1781 81 1815 46C1849 11 1849 -46 1815 -80Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-wrap" id="mImgWrap" hidden>
+        <div class="modal-stage" id="mStage">
+          <img id="mImg" alt="" referrerpolicy="no-referrer" title="Click or press Z / F to open fullscreen viewer" />
+          <button type="button" id="mExpandBtn" class="modal-expand-btn" aria-label="Open fullscreen image viewer" title="Fullscreen viewer (Z / F)">
+            <svg width="14" height="14" viewBox="255 -1675 1906 1908" fill="currentColor" stroke="none" aria-hidden="true"><path d="M438 -1044 417 -1394 681 -1115 989 -805C1006 -787 1028 -779 1052 -779C1109 -779 1151 -816 1151 -873C1151 -899 1142 -923 1124 -941L815 -1250L536 -1513L888 -1493H971C1024 -1493 1065 -1530 1065 -1583C1065 -1637 1025 -1675 971 -1675H416C314 -1675 255 -1616 255 -1514V-960C255 -907 294 -867 347 -867C400 -867 438 -906 438 -960ZM1977 -399 1999 -48 1734 -327 1427 -637C1410 -655 1387 -663 1363 -663C1307 -663 1264 -626 1264 -570C1264 -543 1274 -519 1292 -501L1600 -193L1880 71L1528 50H1444C1391 50 1350 87 1350 141C1350 195 1391 233 1444 233H1999C2101 233 2161 174 2161 72V-483C2161 -535 2122 -576 2068 -576C2016 -576 1977 -536 1977 -483Z"/></svg>
+          </button>
+          <div class="modal-img-error" id="mImgError" hidden>Image unavailable or expired on Discord CDN.</div>
+        </div>
+        <p class="img-note" id="mImgNote"></p>
+      </div>
+      <div class="modal-inspector">
+        <div class="modal-badges" id="mBadges"></div>
+        <h2 id="mTitle">Item</h2>
+        <div class="code-box">
+          <code id="mCode"></code>
+          <button id="mCopy" class="btn-primary" title="Copy code (C)">Copy code</button>
+        </div>
+        <div class="meta-grid" id="mMeta"></div>
+        <div class="paste-tip" id="mPasteTip" hidden></div>
+        <p class="context-box" id="mContext" hidden></p>
+        <div class="modal-kbd-hint" aria-hidden="true">
+          <span><kbd>←</kbd><kbd>→</kbd> browse</span>
+          <span><kbd>C</kbd> copy</span>
+          <span><kbd>S</kbd> save</span>
+          <span><kbd>Z</kbd> zoom</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Fullscreen image viewer">
+    <div class="lb-topbar">
+      <div class="lb-meta">
+        <span class="lb-title" id="lbTitle"></span>
+        <span class="badge" id="lbBadge" hidden></span>
+        <span class="lb-chip" id="lbIndex" hidden></span>
+        <span class="lb-chip lb-mono" id="lbDims" hidden></span>
+        <span class="lb-chip lb-mono" id="lbZoomChip">100%</span>
+      </div>
+      <div class="lb-actions">
+        <a id="lbOpenOrig" class="lb-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open original in new tab" title="Open original in new tab">
+          <svg width="15" height="15" viewBox="255 -1458 1478 1475" fill="currentColor" stroke="none" aria-hidden="true"><path d="M283 -11C320 25 371 27 409 -11L1424 -1025L1570 -1182L1551 -721V-352C1551 -304 1593 -261 1642 -261C1690 -261 1733 -301 1733 -356L1732 -1361C1732 -1419 1694 -1458 1635 -1458H629C573 -1458 535 -1416 535 -1368C535 -1320 578 -1279 625 -1279H973L1450 -1294L1297 -1152L283 -137C245 -99 246 -48 283 -11Z"/></svg>
+        </a>
+        <button type="button" id="lbCopyUrl" class="lb-icon-btn" aria-label="Copy image URL" title="Copy image URL">
+          <svg width="15" height="15" viewBox="230 -1793 2121 2126" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1278 -318 1411 -453C1279 -463 1193 -503 1128 -568C953 -743 954 -991 1127 -1164L1453 -1490C1628 -1664 1874 -1665 2049 -1490C2224 -1315 2222 -1068 2049 -895L1853 -699C1881 -635 1887 -561 1877 -496L2171 -789C2410 -1029 2412 -1368 2170 -1611C1927 -1854 1587 -1852 1347 -1612L1006 -1270C766 -1030 764 -690 1007 -448C1070 -385 1150 -340 1278 -318ZM1303 -1142 1170 -1007C1302 -996 1388 -957 1453 -892C1628 -717 1627 -469 1454 -296L1127 30C953 204 707 205 532 31C357 -145 358 -391 532 -565L728 -761C700 -824 693 -899 704 -964L410 -671C171 -431 169 -91 411 151C654 394 994 392 1233 153L1575 -190C1815 -430 1817 -770 1574 -1012C1511 -1075 1431 -1120 1303 -1142Z"/></svg>
+        </button>
+        <button type="button" id="lbDownload" class="lb-icon-btn" aria-label="Download image" title="Download image">
+          <svg width="15" height="15" viewBox="255 -1754 1516 2069" fill="currentColor" stroke="none" aria-hidden="true"><path d="M341 -711C291 -711 255 -673 255 -623C255 -600 264 -579 283 -558L946 106C963 124 983 134 1004 136H343C291 136 255 174 255 226C255 278 291 315 343 315H1685C1736 315 1771 278 1771 226C1771 174 1736 136 1685 136H1023C1044 134 1063 124 1080 106L1744 -558C1763 -579 1771 -600 1771 -623C1771 -673 1735 -711 1685 -711C1661 -711 1637 -702 1622 -686L1394 -463L1095 -134L1102 -348V-1665C1102 -1717 1065 -1754 1013 -1754C961 -1754 924 -1717 924 -1665V-348L932 -134L632 -463L404 -686C389 -702 365 -711 341 -711Z"/></svg>
+        </button>
+        <span class="lb-vsep" aria-hidden="true"></span>
+        <button type="button" id="lbClose" class="lb-icon-btn lb-close-btn" aria-label="Close fullscreen viewer" title="Close (Esc / F)">
+          <svg width="16" height="16" viewBox="255 -1514 1586 1586" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1815 -80 1175 -721 1815 -1361C1849 -1395 1850 -1453 1815 -1487C1780 -1522 1723 -1523 1688 -1487L1048 -847L408 -1487C374 -1522 315 -1523 281 -1487C247 -1452 247 -1395 281 -1361L921 -721L281 -80C247 -46 246 12 281 46C316 80 374 80 408 46L1048 -594L1688 46C1722 80 1781 81 1815 46C1849 11 1849 -46 1815 -80Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" id="lbPrev" class="lb-nav lb-nav-prev" aria-label="Previous image" title="Previous (ArrowLeft)" hidden>
+        <svg width="20" height="20" viewBox="128 -1590 978 1736" fill="currentColor" stroke="none" aria-hidden="true"><path d="M128 -722C128 -697 137 -675 156 -656L949 119C966 137 988 146 1014 146C1066 146 1106 107 1106 55C1106 29 1095 7 1079 -10L351 -722L1079 -1434C1095 -1451 1106 -1474 1106 -1499C1106 -1551 1066 -1590 1014 -1590C988 -1590 966 -1581 949 -1564L156 -788C137 -770 128 -747 128 -722Z"/></svg>
+      </button>
+      <img id="lbImg" alt="" referrerpolicy="no-referrer" draggable="false" />
+      <div class="lb-error" id="lbError" hidden>
+        <span>Image unavailable or expired on Discord CDN.</span>
+        <a id="lbErrorLink" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Open original</span>
+          <svg width="13" height="13" viewBox="255 -1458 1478 1475" fill="currentColor" stroke="none" aria-hidden="true"><path d="M283 -11C320 25 371 27 409 -11L1424 -1025L1570 -1182L1551 -721V-352C1551 -304 1593 -261 1642 -261C1690 -261 1733 -301 1733 -356L1732 -1361C1732 -1419 1694 -1458 1635 -1458H629C573 -1458 535 -1416 535 -1368C535 -1320 578 -1279 625 -1279H973L1450 -1294L1297 -1152L283 -137C245 -99 246 -48 283 -11Z"/></svg>
+        </a>
+      </div>
+      <button type="button" id="lbNext" class="lb-nav lb-nav-next" aria-label="Next image" title="Next (ArrowRight)" hidden>
+        <svg width="20" height="20" viewBox="383 -1590 978 1736" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1361 -722C1361 -747 1351 -770 1332 -788L540 -1564C522 -1581 500 -1590 474 -1590C423 -1590 383 -1551 383 -1499C383 -1474 393 -1451 409 -1434L1137 -722L409 -10C393 7 383 29 383 55C383 107 423 146 474 146C500 146 522 137 540 119L1332 -656C1351 -675 1361 -697 1361 -722Z"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-bottom">
+      <div class="lb-thumbs" id="lbThumbs" hidden></div>
+      <div class="lb-dock" role="toolbar" aria-label="Image viewer controls">
+        <button type="button" id="lbZoomOut" class="lb-dock-btn" aria-label="Zoom out" title="Zoom out (-)">
+          <svg width="15" height="15" viewBox="255 -810 1650 179" fill="currentColor" stroke="none" aria-hidden="true"><path d="M344 -631H1816C1864 -631 1905 -672 1905 -721C1905 -770 1864 -810 1816 -810H344C296 -810 255 -770 255 -721C255 -672 296 -631 344 -631Z"/></svg>
+        </button>
+        <button type="button" id="lbReset" class="lb-dock-btn lb-dock-zoom" aria-label="Reset zoom and transforms" title="Reset 100% (0)">100%</button>
+        <button type="button" id="lbZoomIn" class="lb-dock-btn" aria-label="Zoom in" title="Zoom in (+)">
+          <svg width="15" height="15" viewBox="255 -1547 1650 1650" fill="currentColor" stroke="none" aria-hidden="true"><path d="M344 -633H991V14C991 62 1031 103 1080 103C1129 103 1170 62 1170 14V-633H1816C1864 -633 1905 -673 1905 -722C1905 -771 1864 -812 1816 -812H1170V-1458C1170 -1506 1129 -1547 1080 -1547C1031 -1547 991 -1506 991 -1458V-812H344C296 -812 255 -771 255 -722C255 -673 296 -633 344 -633Z"/></svg>
+        </button>
+        <span class="lb-vsep" aria-hidden="true"></span>
+        <button type="button" id="lbRotLeft" class="lb-dock-btn" aria-label="Rotate 90 degrees left" title="Rotate left (Shift+R)">
+          <svg width="15" height="15" viewBox="255 -1988 2004 2187" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1760 -1546V-1674H1780C1997 -1674 2134 -1524 2134 -1311V-1161C2134 -1127 2162 -1099 2196 -1099C2230 -1099 2259 -1127 2259 -1161V-1311C2259 -1597 2068 -1790 1781 -1790H1760V-1916C1760 -1990 1704 -2007 1648 -1965L1396 -1780C1354 -1749 1353 -1713 1396 -1682L1648 -1498C1704 -1457 1760 -1474 1760 -1546ZM512 199H1503C1674 199 1760 118 1760 -57V-1046C1760 -1221 1674 -1303 1503 -1303H512C341 -1303 255 -1221 255 -1046V-57C255 118 341 199 512 199ZM515 38C447 38 416 10 416 -60V-1044C416 -1114 447 -1142 515 -1142H1500C1569 -1142 1599 -1114 1599 -1044V-60C1599 10 1569 38 1500 38Z"/></svg>
+        </button>
+        <button type="button" id="lbRotRight" class="lb-dock-btn" aria-label="Rotate 90 degrees right" title="Rotate right (R)">
+          <svg width="15" height="15" viewBox="-243 -1988 2003 2187" fill="currentColor" stroke="none" aria-hidden="true"><path d="M255 -1546C255 -1474 311 -1457 367 -1498L619 -1682C662 -1713 661 -1749 619 -1780L367 -1965C311 -2007 255 -1990 255 -1916V-1790H235C-53 -1790 -243 -1597 -243 -1311V-1161C-243 -1127 -215 -1099 -181 -1099C-147 -1099 -118 -1127 -118 -1161V-1311C-118 -1524 19 -1674 236 -1674H255ZM1503 199C1674 199 1760 118 1760 -57V-1046C1760 -1221 1674 -1303 1503 -1303H512C341 -1303 255 -1221 255 -1046V-57C255 118 341 199 512 199ZM1500 38H515C447 38 416 10 416 -60V-1044C416 -1114 447 -1142 515 -1142H1500C1569 -1142 1599 -1114 1599 -1044V-60C1599 10 1569 38 1500 38Z"/></svg>
+        </button>
+        <button type="button" id="lbFlipH" class="lb-dock-btn" aria-label="Flip horizontal" aria-pressed="false" title="Flip horizontal (H)">
+          <svg width="15" height="15" viewBox="255 -1986 2342 2175" fill="currentColor" stroke="none" aria-hidden="true"><path d="M819 -1513V-1654H2034V-1513C2034 -1443 2101 -1418 2156 -1460L2424 -1660C2460 -1688 2459 -1740 2424 -1766L2156 -1965C2101 -2007 2034 -1982 2034 -1913V-1770H819V-1913C819 -1982 752 -2007 697 -1965L429 -1766C392 -1739 392 -1688 429 -1660L697 -1460C750 -1420 819 -1441 819 -1513ZM406 189H1196C1314 189 1368 136 1368 17V-1178C1368 -1266 1303 -1313 1232 -1313C1184 -1313 1137 -1291 1105 -1245L286 -49C264 -17 255 20 255 54C255 127 303 189 406 189ZM2446 189C2550 189 2597 127 2597 54C2597 20 2588 -17 2566 -49L1748 -1245C1715 -1291 1669 -1313 1621 -1313C1550 -1313 1485 -1266 1485 -1178V17C1485 136 1538 189 1657 189ZM469 26C456 26 454 15 460 6L1187 -1094C1193 -1103 1204 -1100 1204 -1089V-3C1204 20 1198 26 1174 26ZM2383 26H1678C1655 26 1649 20 1649 -3V-1089C1649 -1100 1660 -1103 1665 -1094L2392 6C2399 15 2397 26 2383 26Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lbToast" class="lb-toast" hidden></div>
+  </dialog>
+
+  <dialog id="submitModal" class="modal submit-modal" aria-labelledby="submitModalTitle">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <span class="modal-pos" id="submitModalTitle">Community Upload</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="subCloseBtn" class="icon-btn" aria-label="Close submit modal" title="Close (Esc)">
+          <svg width="14" height="14" viewBox="255 -1514 1586 1586" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1815 -80 1175 -721 1815 -1361C1849 -1395 1850 -1453 1815 -1487C1780 -1522 1723 -1523 1688 -1487L1048 -847L408 -1487C374 -1522 315 -1523 281 -1487C247 -1452 247 -1395 281 -1361L921 -721L281 -80C247 -46 246 12 281 46C316 80 374 80 408 46L1048 -594L1688 46C1722 80 1781 81 1815 46C1849 11 1849 -46 1815 -80Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <form id="submitForm" class="submit-body" novalidate>
+      <div class="submit-intro">
+        <h2>Add to Catalog</h2>
+        <p>Submit a hash, outfit, body preset, or NPC look to preview it right inside the database.</p>
+      </div>
+
+      <div class="form-field">
+        <label for="subType">Type</label>
+        <div class="submit-type-group" role="radiogroup" aria-label="Entry type">
+          <label class="submit-type-pill">
+            <input type="radio" name="subType" value="hash" checked />
+            <span>Hash</span>
+          </label>
+          <label class="submit-type-pill">
+            <input type="radio" name="subType" value="outfit" />
+            <span>Outfit (SG2-)</span>
+          </label>
+          <label class="submit-type-pill">
+            <input type="radio" name="subType" value="body" />
+            <span>Body (SGBODY1-)</span>
+          </label>
+          <label class="submit-type-pill">
+            <input type="radio" name="subType" value="kerosene" />
+            <span>NPC (Kerosene)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="subCode">Code <span class="req-mark">*</span></label>
+        <input id="subCode" type="text" class="form-input form-mono" placeholder="0x1234ABCD or SG2-..." autocomplete="off" spellcheck="false" required />
+      </div>
+
+      <div class="form-field">
+        <label for="subTitle">Title / Name <span class="req-mark">*</span></label>
+        <input id="subTitle" type="text" class="form-input" placeholder="e.g. Vice City Tactical Jacket" maxlength="120" required />
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="subCategory">Category <span class="opt-mark">(optional)</span></label>
+          <input id="subCategory" type="text" class="form-input" placeholder="e.g. Tops, Hair, Streetwear" maxlength="60" />
+        </div>
+        <div class="form-field">
+          <label for="subCharacter">Character <span class="opt-mark">(optional)</span></label>
+          <select id="subCharacter" class="form-input">
+            <option value="all">All characters</option>
+            <option value="Lucia">Lucia</option>
+            <option value="Jason">Jason</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="subNotes">Notes / Description <span class="opt-mark">(optional)</span></label>
+        <textarea id="subNotes" class="form-input form-textarea" rows="2" placeholder="How it's worn, color variant, or any extra context…" maxlength="500"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label>Image <span class="opt-mark">(optional — upload or paste URL)</span></label>
+        <div class="upload-dropzone" id="subDropzone" tabindex="0" role="button" aria-label="Upload image file">
+          <input id="subFile" type="file" accept="image/*" hidden />
+          <svg class="upload-icon" width="22" height="22" viewBox="255 -1642 2358 1841" fill="currentColor" stroke="none" aria-hidden="true"><path d="M569 199H2299C2509 199 2613 96 2613 -110V-1332C2613 -1538 2509 -1642 2299 -1642H569C360 -1642 255 -1538 255 -1332V-110C255 96 360 199 569 199ZM1916 -722C1872 -763 1819 -784 1765 -784C1710 -784 1661 -765 1615 -724L1163 -320L978 -487C936 -525 890 -544 843 -544C798 -544 755 -526 714 -488L416 -219V-1323C416 -1427 471 -1481 571 -1481H2297C2396 -1481 2452 -1427 2452 -1323V-219ZM1000 -712C1129 -712 1235 -818 1235 -948C1235 -1077 1129 -1184 1000 -1184C870 -1184 764 -1077 764 -948C764 -818 870 -712 1000 -712Z"/></svg>
+          <span class="upload-title">Drop an image here or click to browse</span>
+          <span class="upload-hint">Auto-resized to max 1024px WebP/JPEG to keep storage tiny</span>
+        </div>
+
+        <div class="upload-url-row">
+          <input id="subImgUrl" type="url" class="form-input" placeholder="Or paste a direct image URL (https://…)" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="upload-preview" id="subPreviewWrap" hidden>
+          <div class="upload-preview-stage">
+            <img id="subPreviewImg" alt="Submission preview" />
+          </div>
+          <div class="upload-preview-foot">
+            <span class="upload-preview-meta" id="subPreviewMeta">Ready</span>
+            <button type="button" class="btn-secondary btn-compact" id="subClearImg">Remove image</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="submit-error" id="subError" role="alert" hidden></p>
+
+      <div class="submit-actions">
+        <button type="button" class="btn-secondary submit-export-btn" id="subExportBtn" title="Export community submissions as JSON">
+          <svg width="13" height="13" viewBox="255 -1754 1516 2069" fill="currentColor" stroke="none" aria-hidden="true"><path d="M341 -711C291 -711 255 -673 255 -623C255 -600 264 -579 283 -558L946 106C963 124 983 134 1004 136H343C291 136 255 174 255 226C255 278 291 315 343 315H1685C1736 315 1771 278 1771 226C1771 174 1736 136 1685 136H1023C1044 134 1063 124 1080 106L1744 -558C1763 -579 1771 -600 1771 -623C1771 -673 1735 -711 1685 -711C1661 -711 1637 -702 1622 -686L1394 -463L1095 -134L1102 -348V-1665C1102 -1717 1065 -1754 1013 -1754C961 -1754 924 -1717 924 -1665V-348L932 -134L632 -463L404 -686C389 -702 365 -711 341 -711Z"/></svg>
+          <span id="subExportLabel">Export JSON</span>
+        </button>
+        <div class="submit-actions-right">
+          <button type="button" class="btn-secondary" id="subCancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary submit-save-btn" id="subSaveBtn">Save to Catalog</button>
+        </div>
+      </div>
+
+      <p class="submit-note">
+        Submissions save immediately to your browser (<code>localStorage</code>) so you can preview, copy, and share them. Use <strong>Export JSON</strong> to merge your uploads into <code>catalog.json</code> when deploying.
+      </p>
+    </form>
+  </dialog>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top" hidden>
+    <svg width="14" height="14" viewBox="255 -1666 1516 1889" fill="currentColor" stroke="none" aria-hidden="true"><path d="M341 -819C365 -819 389 -827 404 -843L632 -1067L932 -1396L924 -1182V135C924 187 961 223 1013 223C1065 223 1102 187 1102 135V-1182L1095 -1394L1394 -1067L1622 -843C1638 -827 1661 -819 1685 -819C1735 -819 1771 -857 1771 -906C1771 -930 1763 -951 1744 -971L1080 -1636C1061 -1656 1038 -1666 1013 -1666C988 -1666 965 -1656 946 -1636L283 -971C264 -951 255 -930 255 -906C255 -857 291 -819 341 -819Z"/></svg>
+    <span>Top</span>
+  </button>
+
+  <div id="toast" class="toast" hidden>Copied to clipboard</div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
