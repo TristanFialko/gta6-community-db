@@ -2506,7 +2506,7 @@ async function init() {
   updateAdminToggleUI();
   try {
     const [catalogRes, remoteCommunity] = await Promise.all([
-      fetch('data/catalog.json'),
+      fetch('data/catalog.json?v=5'),
       fetchRemoteCommunityItems(),
     ]);
     if (!catalogRes.ok) throw new Error(`HTTP ${catalogRes.status}`);
